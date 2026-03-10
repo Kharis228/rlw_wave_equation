@@ -78,7 +78,6 @@ def prepare_storage(args: dict[str, Any], warm_restart: bool) -> Path:
     checkpoints_dir.mkdir(parents=True, exist_ok=True)
     meta_path = run_dir / "meta_data.json"
 
-    # assert warm_restart, "Warm restart is required to prepare storage. Set WARM_RESTART to True in args."
     if warm_restart:
         if meta_path.exists():
             validate_warm_restart_args(args)

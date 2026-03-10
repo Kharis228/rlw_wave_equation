@@ -97,8 +97,8 @@ class MainFormulaRLWModel(RLWModel):
 
 
 def custom_f(t: float, x: float) -> float:
-    return x
-    # return 3.0 + 2.73 * x**2 + 1.32 * t
+    # return 1.3 + 3.5 * x + 0.53 * t
+    return 3.0 + 2.73 * x**2 + 1.32 * t
 
 
 def sech(x):

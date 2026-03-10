@@ -90,7 +90,7 @@ def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
     layer_state = load_latest_checkpoint_or_initial(rlw_model, cfg)
 
     layer_range = range(layer_state.layer, cfg["N"])
-    iterator = tqdm(layer_range, desc="Computing approximation") if cfg["SHOW_PROGRESS"] else layer_range
+    iterator = tqdm(layer_range, desc="Computing linear approximation") if cfg["SHOW_PROGRESS"] else layer_range
     for i in iterator:
         new_U = next_layer(rlw_model, layer_state.U, i, cfg)
         cur_errors = get_errors_1d(rlw_model, new_U, i + 1, cfg)
