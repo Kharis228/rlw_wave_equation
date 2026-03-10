@@ -1,3 +1,4 @@
+import logging
 from typing import Any
 
 import numpy as np
@@ -56,14 +57,9 @@ def next_layer(rlw_model: RLWModel, U_n: NDArray[np.float64], U_guess: NDArray[n
     b1_mid = b1(U_n, n) + b1(U_guess, n + 1)
     b2_mid = b2(U_n, n) + b2(U_guess, n + 1)
 
-    # Conservative midpoint approximation of
-    # nu / 3 * (((U^{n+1/2})^2)_{xhat} + U^{n+1/2} (U^{n+1/2})_{xhat}).
-    # With U^{n+1/2} = (U^n + U^{n+1}) / 2 this becomes
-    # nu * b1_mid * b2_mid / (24 H).
     alpha = NU / (24 * H)
     q_mid = alpha * b1_mid * b2_mid
 
-    # Newton linearization for q_mid at the current iterate U^{n+1, k}.
     nonlinear_B = alpha * (b2_mid - b1_mid)
     nonlinear_C = alpha * b2_mid
     nonlinear_D = alpha * (b2_mid + b1_mid)
@@ -137,13 +133,17 @@ def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
     for i in iterator:
         new_U = layer_state.U
 
+        iter_count = 0
         while True:
             new_U_j = next_layer(rlw_model, layer_state.U, new_U, i, cfg)
-            max_diff = np.max(np.abs(new_U_j - new_U))
+            max_diff = np.max(np.abs(new_U_j - new_U)) # new_U - U^{n+1, k}, new_U_j - U^{n+1, k+1}
             if max_diff < EPS:
                 break
             new_U = new_U_j
-
+            iter_count += 1
+            if iter_count > 100:
+              logging.info("bad convergence at layer %d, max_diff=%.2e", i + 1, max_diff)
+              break
         cur_errors = get_errors_1d(rlw_model, new_U, i + 1, cfg)
         layer_state = LayerState(
             layer=i + 1,

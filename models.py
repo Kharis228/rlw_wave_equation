@@ -107,20 +107,14 @@ class MainFormulaRLWModel(RLWModel):
 
 
 def custom_f(t: float, x: float) -> float:
-    # return 1.3 + 3.5 * x + 0.53 * t
-    return 3.0 + 2.73 * x**2 + 1.32 * t
+    return 3.0 + 1.0 * x ** 2 + 1.32 * t
 
 
 def sech(x):
-    if isinstance(x, Tracer | jax.Array):
-        return 1.0 / jnp.cosh(x)
     return 1.0 / math.cosh(float(x))
 
 
 def sech4_wave_f(t: float, x: float) -> float:
-    if isinstance(x, Tracer | jax.Array):
-        z = SECH4_K * (x - SECH4_C * t)
-        return SECH4_SCALE * sech(z) ** 4
-    z = SECH4_K * (float(x) - SECH4_C * float(t))
+    z = SECH4_K * (x - SECH4_C * t)
     sech_z = 1.0 / math.cosh(z)
     return SECH4_SCALE * sech_z * sech_z * sech_z * sech_z
