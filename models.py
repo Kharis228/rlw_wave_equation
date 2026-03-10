@@ -95,7 +95,7 @@ class MainFormulaRLWModel(RLWModel):
         return u_t - self.k_2 * u_xxt + self.k_4 * u_xxxxt + self.k_1 * u_x + self.mu * self.f(t, x) * u_x
 
 
-def linear_f(t: float, x: float) -> float:
+def custom_f(t: float, x: float) -> float:
     # return 3.0 + 2.73 * x + 1.32 * t
     return 3.0 + 2.73 * x ** 2 + 1.32 * t
 

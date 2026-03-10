@@ -6,36 +6,9 @@ from scipy.sparse import diags
 from scipy.sparse.linalg import spsolve
 from tqdm import tqdm
 
-from models import MainFormulaRLWModel, RLWModel, ZeroRLWModel, linear_f, sech4_wave_f
+from models import MainFormulaRLWModel, RLWModel, ZeroRLWModel, custom_f, sech4_wave_f
 
-DEFAULT_ARGS: dict[str, Any] = {
-  "INF": 1e18,
-  "X_L": -40.0,
-  "X_R": 80.0,
-  "T": 40.0,
-  # "TAU": 1.0,
-  # "H": 1.0,
-  "K_2": 1.0,
-  "K_4": 1.0,
-  "K_1": 1.0,
-  "NU": 1.0,
-  "MODEL": "zero",   # "zero" | "main"
-  "F": "sech4",      # "sech4" | "linear"
-  "SHOW_PROGRESS": True,
-}
-
-def _build_cfg(args: dict[str, Any] | None) -> dict[str, Any]:
-  cfg = {**DEFAULT_ARGS, **(args or {})}
-  cfg["H"] = (cfg["X_R"] - cfg["X_L"]) / cfg["J"]
-  cfg["TAU"] = cfg["T"] / cfg["N"]
-  return cfg
-
-
-def get_init_U(rlw_model: RLWModel, cfg: dict[str, Any]) -> NDArray[np.float64]:
-  U = np.zeros(cfg["J"] + 1, dtype=np.float64)
-  for j in range(cfg["J"] + 1):
-    U[j] = rlw_model.f(0, cfg["X_L"] + j * cfg["H"])
-  return U
+from .utils import Errors, _build_cfg, get_errors_1d, get_init_U, get_rlw_model_from_args
 
 
 def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[str, Any]) -> NDArray[np.float64]:
@@ -94,29 +67,17 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[
   return V
 
 
-def get_errors_1d(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[str, Any]) -> dict[str, float]:
-  e = np.abs(U - np.array([rlw_model.f(t_i * cfg["TAU"], cfg["X_L"] + j * cfg["H"]) for j in range(cfg["J"] + 1)]))
-  return {"L_2": np.sqrt(cfg["H"]) * float(np.linalg.norm(e)), "L_inf": float(np.max(e))}
-
-
-def compute_approximation_errors(args: dict[str, Any] | None = None) -> dict[str, float]:
+def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
   cfg = _build_cfg(args)
-  f = linear_f if cfg["F"] == "linear" else sech4_wave_f
-  rlw_model = (
-    MainFormulaRLWModel(f, k_1=cfg["K_1"], k_2=cfg["K_2"], k_4=cfg["K_4"], mu=cfg["NU"])
-    if cfg["MODEL"] == "main"
-    else ZeroRLWModel(f)
-  )
+  rlw_model = get_rlw_model_from_args(args)
 
-  res_U = np.zeros((cfg["N"] + 1, cfg["J"] + 1), dtype=np.float64)
-  res_U[0] = get_init_U(rlw_model, cfg)
-  errors = {"L_2": 0.0, "L_inf": 0.0}
-  iterator = tqdm(range(cfg["N"]), desc="Computing approximation errors") if cfg["SHOW_PROGRESS"] else range(cfg["N"])
+  old_U = get_init_U(rlw_model, cfg)
+  new_U = np.zeros_like(old_U)
+  errors = Errors()
+  iterator = tqdm(range(cfg["N"]), desc="Computing approximation") if cfg["SHOW_PROGRESS"] else range(cfg["N"])
   for i in iterator:
-    res_U[i + 1] = next_layer(rlw_model, res_U[i], i, cfg)
-    cur = get_errors_1d(rlw_model, res_U[i + 1], i + 1, cfg)
-    errors = {k: max(errors[k], cur[k]) for k in errors}
+    new_U = next_layer(rlw_model, old_U, i, cfg)
+    cur = get_errors_1d(rlw_model, new_U, i + 1, cfg)
+    errors.update_max(cur)
+    old_U = new_U
   return errors
-
-
-# TODO: make warm_restart, save infos and draw them when wanted.
