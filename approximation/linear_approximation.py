@@ -6,8 +6,10 @@ from scipy.sparse import diags
 from scipy.sparse.linalg import spsolve
 from tqdm import tqdm
 
-from models import MainFormulaRLWModel, RLWModel, ZeroRLWModel, custom_f, sech4_wave_f
+from consts import INF
+from models import RLWModel
 
+from .storage import LayerState, get_initial_layer_state, load_latest_checkpoint, load_latest_checkpoint_or_initial, prepare_storage, save_checkpoint, save_checkpoint_if_needed, should_save_layer
 from .utils import Errors, _build_cfg, get_errors_1d, get_init_U, get_rlw_model_from_args
 
 
@@ -16,7 +18,6 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[
   TAU = cfg["TAU"]
   X_L = cfg["X_L"]
   X_R = cfg["X_R"]
-  INF = cfg["INF"]
   K_1 = cfg["K_1"]
   K_2 = cfg["K_2"]
   K_4 = cfg["K_4"]
@@ -67,17 +68,23 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[
   return V
 
 
+
 def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
   cfg = _build_cfg(args)
-  rlw_model = get_rlw_model_from_args(args)
+  warm_restart = bool(cfg.get("WARM_RESTART", False))
+  prepare_storage(cfg, warm_restart=warm_restart)
+  rlw_model = get_rlw_model_from_args(cfg)
+  layer_state = load_latest_checkpoint_or_initial(rlw_model, cfg)
 
-  old_U = get_init_U(rlw_model, cfg)
-  new_U = np.zeros_like(old_U)
-  errors = Errors()
-  iterator = tqdm(range(cfg["N"]), desc="Computing approximation") if cfg["SHOW_PROGRESS"] else range(cfg["N"])
+  layer_range = range(layer_state.layer, cfg["N"])
+  iterator = tqdm(layer_range, desc="Computing approximation") if cfg["SHOW_PROGRESS"] else layer_range
   for i in iterator:
-    new_U = next_layer(rlw_model, old_U, i, cfg)
-    cur = get_errors_1d(rlw_model, new_U, i + 1, cfg)
-    errors.update_max(cur)
-    old_U = new_U
-  return errors
+    new_U = next_layer(rlw_model, layer_state.U, i, cfg)
+    cur_errors = get_errors_1d(rlw_model, new_U, i + 1, cfg)
+    layer_state = LayerState(
+      layer=i + 1,
+      U=new_U,
+      errors=layer_state.errors.merged_max(cur_errors),
+    )
+    save_checkpoint_if_needed(cfg, layer_state)
+  return layer_state.errors

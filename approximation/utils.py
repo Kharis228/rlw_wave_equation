@@ -22,6 +22,12 @@ class Errors:
             "L_inf": self.l_inf,
         }
 
+    def merged_max(self, other: "Errors") -> "Errors":
+        return Errors(
+            l_2=max(self.l_2, other.l_2),
+            l_inf=max(self.l_inf, other.l_inf),
+        )
+
 
 def get_f_from_args(args: dict[str, Any]) -> Any:
     f = custom_f if args["F"] == "custom" else sech4_wave_f
