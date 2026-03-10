@@ -42,7 +42,7 @@ def get_rlw_model_from_args(args: dict[str, Any]) -> RLWModel:
     return rlw_model
 
 
-def _build_cfg(args: dict[str, Any] | None) -> dict[str, Any]:
+def build_cfg(args: dict[str, Any] | None) -> dict[str, Any]:
     cfg = dict(args or {})
     cfg["H"] = (cfg["X_R"] - cfg["X_L"]) / cfg["J"]
     cfg["TAU"] = cfg["T"] / cfg["N"]

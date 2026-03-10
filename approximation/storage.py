@@ -78,7 +78,7 @@ def prepare_storage(args: dict[str, Any], warm_restart: bool) -> Path:
     checkpoints_dir.mkdir(parents=True, exist_ok=True)
     meta_path = run_dir / "meta_data.json"
 
-    assert warm_restart, "Warm restart is required to prepare storage. Set WARM_RESTART to True in args."
+    # assert warm_restart, "Warm restart is required to prepare storage. Set WARM_RESTART to True in args."
     if warm_restart:
         if meta_path.exists():
             validate_warm_restart_args(args)
@@ -163,6 +163,6 @@ def get_initial_layer_state(rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerSt
 
 def load_latest_checkpoint_or_initial(rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerState:
     layer_state = load_latest_checkpoint(cfg["NAME"])
-    if layer_state is not None:
+    if cfg["WARM_RESTART"] and layer_state is not None:
         return layer_state
     return get_initial_layer_state(rlw_model, cfg)

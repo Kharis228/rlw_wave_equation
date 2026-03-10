@@ -17,13 +17,13 @@ from .storage import (
 )
 from .utils import (
     Errors,
-    _build_cfg,
+    build_cfg,
     get_errors_1d,
     get_rlw_model_from_args,
 )
 
 
-def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[str, Any]) -> NDArray[np.float64]:
+def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_ind: int, cfg: dict[str, Any]) -> NDArray[np.float64]:
     H = cfg["H"]
     TAU = cfg["TAU"]
     X_L = cfg["X_L"]
@@ -34,8 +34,8 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[
     NU = cfg["NU"]
     J = cfg["J"]
 
-    U_left = 2 * U[0] - U[1] + H**2 * rlw_model.f_xx(t_i * TAU, X_L)
-    U_right = 2 * U[J] - U[J - 1] + H**2 * rlw_model.f_xx(t_i * TAU, X_R)
+    U_left = 2 * U[0] - U[1] + H**2 * rlw_model.f_xx(t_ind * TAU, X_L)
+    U_right = 2 * U[J] - U[J - 1] + H**2 * rlw_model.f_xx(t_ind * TAU, X_R)
     U_p1 = np.concatenate((U[1:], [U_right]))
     U_m1 = np.concatenate(([U_left], U[:-1]))
     U_p2 = np.concatenate((U[2:], [U_right, INF]))
@@ -51,13 +51,13 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[
     D = -K_2 / (TAU * H**2) - 4 * K_4 / (TAU * H**4) + K_1 / (4 * H) + NU * U / (4 * H)
     E = np.full_like(U, K_4 / (TAU * H**4))
     F = U / TAU - K_2 * U_x_barx / TAU + K_4 * U_x_barx_2 / TAU - (K_1 * 0.5) * U_xhat
-    F += np.array([rlw_model.get_rlw((t_i + 0.5) * TAU, X_L + j * H) for j in range(J + 1)])
+    F += np.array([rlw_model.get_rlw((t_ind + 0.5) * TAU, X_L + j * H) for j in range(J + 1)])
 
     V = np.zeros_like(U)
-    V[0] = rlw_model.f((t_i + 1) * TAU, X_L)
-    V[J] = rlw_model.f((t_i + 1) * TAU, X_R)
-    d_l = rlw_model.f_xx((t_i + 1) * TAU, X_L)
-    d_r = rlw_model.f_xx((t_i + 1) * TAU, X_R)
+    V[0] = rlw_model.f((t_ind + 1) * TAU, X_L)
+    V[J] = rlw_model.f((t_ind + 1) * TAU, X_R)
+    d_l = rlw_model.f_xx((t_ind + 1) * TAU, X_L)
+    d_r = rlw_model.f_xx((t_ind + 1) * TAU, X_R)
 
     C[1] = C[1] - A[1]
     F[1] = F[1] - (B[1] + 2 * A[1]) * V[0] - A[1] * (H**2) * d_l
@@ -83,7 +83,7 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[
 
 
 def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
-    cfg = _build_cfg(args)
+    cfg = build_cfg(args)
     warm_restart = bool(cfg.get("WARM_RESTART", False))
     prepare_storage(cfg, warm_restart=warm_restart)
     rlw_model = get_rlw_model_from_args(cfg)
