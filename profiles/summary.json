@@ -1,0 +1,2310 @@
+[
+  {
+    "scheme": "linear",
+    "config": "default_sech4",
+    "elapsed_seconds": 2.428855250007473,
+    "errors": {
+      "L_2": 0.08583665880994938,
+      "L_inf": 0.030862638252266983
+    },
+    "top_cumulative_project": [
+      {
+        "function": "approximation/linear_approximation.py:86::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.000412205,
+        "cumulative_time": 2.428805209
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.05982326600000001,
+        "cumulative_time": 2.398138586
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.009297237,
+        "cumulative_time": 2.222311671
+      },
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.19838165100000002,
+        "cumulative_time": 2.1751781190000004
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.10479964500000001,
+        "cumulative_time": 0.250841156
+      },
+      {
+        "function": "approximation/storage.py:163::load_latest_checkpoint_or_initial",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.2920000000000002e-06,
+        "cumulative_time": 0.17286516600000001
+      },
+      {
+        "function": "approximation/storage.py:155::get_initial_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 4.75e-06,
+        "cumulative_time": 0.171337666
+      },
+      {
+        "function": "approximation/utils.py:53::get_init_U",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 9.5005e-05,
+        "cumulative_time": 0.171332
+      },
+      {
+        "function": "approximation/linear_approximation.py:25::next_layer",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.007295190000000001,
+        "cumulative_time": 0.031796252000000004
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.000288092,
+        "cumulative_time": 0.006747295
+      },
+      {
+        "function": "approximation/storage.py:146::load_latest_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 5.042e-06,
+        "cumulative_time": 0.0015252080000000001
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.3289e-05,
+        "cumulative_time": 0.0012238750000000001
+      },
+      {
+        "function": "models.py:55::get_rlw",
+        "primitive_calls": 30100,
+        "total_calls": 30100,
+        "total_time": 0.0008740060000000001,
+        "cumulative_time": 0.0008740060000000001
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 5.5131000000000005e-05,
+        "cumulative_time": 0.000845337
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.2209000000000001e-05,
+        "cumulative_time": 0.0006915000000000001
+      },
+      {
+        "function": "approximation/storage.py:73::prepare_storage",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.085e-06,
+        "cumulative_time": 0.000417792
+      },
+      {
+        "function": "approximation/storage.py:40::get_run_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 2.167e-06,
+        "cumulative_time": 0.000298584
+      },
+      {
+        "function": "approximation/storage.py:36::get_data_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 1.55e-05,
+        "cumulative_time": 0.000287209
+      },
+      {
+        "function": "approximation/storage.py:62::_write_json",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.374e-06,
+        "cumulative_time": 0.000269333
+      },
+      {
+        "function": "approximation/storage.py:44::get_checkpoints_dir",
+        "primitive_calls": 3,
+        "total_calls": 3,
+        "total_time": 1.5830000000000001e-06,
+        "cumulative_time": 0.000245125
+      }
+    ],
+    "top_tottime_project": [
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.19838165100000002,
+        "cumulative_time": 2.1751781190000004
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.10479964500000001,
+        "cumulative_time": 0.250841156
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.05982326600000001,
+        "cumulative_time": 2.398138586
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.009297237,
+        "cumulative_time": 2.222311671
+      },
+      {
+        "function": "approximation/linear_approximation.py:25::next_layer",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.007295190000000001,
+        "cumulative_time": 0.031796252000000004
+      },
+      {
+        "function": "models.py:55::get_rlw",
+        "primitive_calls": 30100,
+        "total_calls": 30100,
+        "total_time": 0.0008740060000000001,
+        "cumulative_time": 0.0008740060000000001
+      },
+      {
+        "function": "approximation/linear_approximation.py:86::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.000412205,
+        "cumulative_time": 2.428805209
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.000288092,
+        "cumulative_time": 0.006747295
+      },
+      {
+        "function": "approximation/utils.py:53::get_init_U",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 9.5005e-05,
+        "cumulative_time": 0.171332
+      },
+      {
+        "function": "approximation/utils.py:26::merged_max",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 8.016100000000001e-05,
+        "cumulative_time": 0.00013878800000000001
+      },
+      {
+        "function": "approximation/storage.py:106::should_save_layer",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 7.6617e-05,
+        "cumulative_time": 9.8706e-05
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 5.5131000000000005e-05,
+        "cumulative_time": 0.000845337
+      },
+      {
+        "function": "models.py:52::f_xx",
+        "primitive_calls": 400,
+        "total_calls": 400,
+        "total_time": 2.6672e-05,
+        "cumulative_time": 2.6672e-05
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.3289e-05,
+        "cumulative_time": 0.0012238750000000001
+      },
+      {
+        "function": "approximation/storage.py:36::get_data_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 1.55e-05,
+        "cumulative_time": 0.000287209
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.2209000000000001e-05,
+        "cumulative_time": 0.0006915000000000001
+      },
+      {
+        "function": "approximation/storage.py:146::load_latest_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 5.042e-06,
+        "cumulative_time": 0.0015252080000000001
+      },
+      {
+        "function": "approximation/storage.py:155::get_initial_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 4.75e-06,
+        "cumulative_time": 0.171337666
+      },
+      {
+        "function": "approximation/storage.py:48::_normalize_json_value",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 4.546e-06,
+        "cumulative_time": 6.334000000000001e-06
+      },
+      {
+        "function": "approximation/storage.py:58::build_meta_data",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.2910000000000003e-06,
+        "cumulative_time": 9.625e-06
+      }
+    ],
+    "top_cumulative_overall": [
+      {
+        "function": "approximation/linear_approximation.py:86::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.000412205,
+        "cumulative_time": 2.428805209
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.05982326600000001,
+        "cumulative_time": 2.398138586
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.009297237,
+        "cumulative_time": 2.222311671
+      },
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.19838165100000002,
+        "cumulative_time": 2.1751781190000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:605::deferring_binary_op",
+        "primitive_calls": 153005,
+        "total_calls": 153005,
+        "total_time": 0.298041115,
+        "cumulative_time": 1.755415573
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufuncs.py:2597::power",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.041248076,
+        "cumulative_time": 0.9912990220000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/lax/lax.py:888::integer_pow",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.00883516,
+        "cumulative_time": 0.512401183
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:634::bind",
+        "primitive_calls": 30605,
+        "total_calls": 30608,
+        "total_time": 0.016207219000000002,
+        "cumulative_time": 0.503993982
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufunc_api.py:175::__call__",
+        "primitive_calls": 61202,
+        "total_calls": 61202,
+        "total_time": 0.275518804,
+        "cumulative_time": 0.43018638600000003
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 30605,
+        "total_calls": 30608,
+        "total_time": 0.026843161,
+        "cumulative_time": 0.35576128
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:656::bind_with_trace",
+        "primitive_calls": 30605,
+        "total_calls": 30608,
+        "total_time": 0.019505844,
+        "cumulative_time": 0.31427828
+      },
+      {
+        "function": "~:0::<built-in method builtins.any>",
+        "primitive_calls": 153221,
+        "total_calls": 153221,
+        "total_time": 0.056853175000000006,
+        "cumulative_time": 0.289805003
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/profiler.py:381::wrapper",
+        "primitive_calls": 30618,
+        "total_calls": 30626,
+        "total_time": 0.020759972,
+        "cumulative_time": 0.268499038
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:99::promote_dtypes_numeric",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.019664124,
+        "cumulative_time": 0.25241662200000003
+      },
+      {
+        "function": "~:0::<jaxlib.utils.safe_map>",
+        "primitive_calls": 91974,
+        "total_calls": 91974,
+        "total_time": 0.024321441000000003,
+        "cumulative_time": 0.25240466500000003
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.10479964500000001,
+        "cumulative_time": 0.250841156
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:164::check_arraylike",
+        "primitive_calls": 91807,
+        "total_calls": 91807,
+        "total_time": 0.033051011000000005,
+        "cumulative_time": 0.21483686100000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1820::get_aval",
+        "primitive_calls": 61252,
+        "total_calls": 61252,
+        "total_time": 0.020240343,
+        "cumulative_time": 0.198043347
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1199::process_primitive",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.020943214,
+        "cumulative_time": 0.18637055200000002
+      },
+      {
+        "function": "approximation/storage.py:163::load_latest_checkpoint_or_initial",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.2920000000000002e-06,
+        "cumulative_time": 0.17286516600000001
+      }
+    ],
+    "top_tottime_overall": [
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:605::deferring_binary_op",
+        "primitive_calls": 153005,
+        "total_calls": 153005,
+        "total_time": 0.298041115,
+        "cumulative_time": 1.755415573
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufunc_api.py:175::__call__",
+        "primitive_calls": 61202,
+        "total_calls": 61202,
+        "total_time": 0.275518804,
+        "cumulative_time": 0.43018638600000003
+      },
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.19838165100000002,
+        "cumulative_time": 2.1751781190000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dispatch.py:84::apply_primitive",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.118497061,
+        "cumulative_time": 0.144507036
+      },
+      {
+        "function": "~:0::<built-in method builtins.isinstance>",
+        "primitive_calls": 1228554,
+        "total_calls": 1228596,
+        "total_time": 0.11114272300000001,
+        "cumulative_time": 0.11125990100000001
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.10479964500000001,
+        "cumulative_time": 0.250841156
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/compiler.py:312::backend_compile_and_load",
+        "primitive_calls": 5,
+        "total_calls": 5,
+        "total_time": 0.09460191700000001,
+        "cumulative_time": 0.09460412500000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/array.py:631::_value",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.074018657,
+        "cumulative_time": 0.10462631200000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/util.py:267::wrapper",
+        "primitive_calls": 91919,
+        "total_calls": 91919,
+        "total_time": 0.066213795,
+        "cumulative_time": 0.163255631
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dtypes.py:978::dtype",
+        "primitive_calls": 122430,
+        "total_calls": 122430,
+        "total_time": 0.061203112000000004,
+        "cumulative_time": 0.10861524700000001
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.05982326600000001,
+        "cumulative_time": 2.398138586
+      },
+      {
+        "function": "~:0::<built-in method builtins.any>",
+        "primitive_calls": 153221,
+        "total_calls": 153221,
+        "total_time": 0.056853175000000006,
+        "cumulative_time": 0.289805003
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:121::_arraylike",
+        "primitive_calls": 183612,
+        "total_calls": 183612,
+        "total_time": 0.04841016,
+        "cumulative_time": 0.10972388300000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufuncs.py:2597::power",
+        "primitive_calls": 30601,
+        "total_calls": 30601,
+        "total_time": 0.041248076,
+        "cumulative_time": 0.9912990220000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/lax/lax.py:1623::_convert_element_type",
+        "primitive_calls": 30607,
+        "total_calls": 30607,
+        "total_time": 0.037006741,
+        "cumulative_time": 0.104797027
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:167::<genexpr>",
+        "primitive_calls": 275419,
+        "total_calls": 275419,
+        "total_time": 0.036363381,
+        "cumulative_time": 0.14608726400000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:164::check_arraylike",
+        "primitive_calls": 91807,
+        "total_calls": 91807,
+        "total_time": 0.033051011000000005,
+        "cumulative_time": 0.21483686100000002
+      },
+      {
+        "function": "~:0::<built-in method builtins.hasattr>",
+        "primitive_calls": 397989,
+        "total_calls": 397989,
+        "total_time": 0.028194093000000003,
+        "cumulative_time": 0.028214012
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 30605,
+        "total_calls": 30608,
+        "total_time": 0.026843161,
+        "cumulative_time": 0.35576128
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dtypes.py:1033::lattice_result_type",
+        "primitive_calls": 30605,
+        "total_calls": 30605,
+        "total_time": 0.026582397,
+        "cumulative_time": 0.115887656
+      }
+    ]
+  },
+  {
+    "scheme": "quadratic",
+    "config": "default_sech4",
+    "elapsed_seconds": 2.284520999994129,
+    "errors": {
+      "L_2": 0.0809982683287264,
+      "L_inf": 0.029707318642145653
+    },
+    "top_cumulative_project": [
+      {
+        "function": "approximation/quadratic_approximation.py:128::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.0013970690000000001,
+        "cumulative_time": 2.284493958
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.060133005,
+        "cumulative_time": 2.217606129
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.008599047,
+        "cumulative_time": 2.1589278380000003
+      },
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.194299098,
+        "cumulative_time": 1.9998927030000002
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.10236186500000001,
+        "cumulative_time": 0.23181978600000003
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:21::next_layer",
+        "primitive_calls": 300,
+        "total_calls": 300,
+        "total_time": 0.024087414,
+        "cumulative_time": 0.09827435000000001
+      },
+      {
+        "function": "approximation/storage.py:163::load_latest_checkpoint_or_initial",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.542e-06,
+        "cumulative_time": 0.022778875
+      },
+      {
+        "function": "approximation/storage.py:155::get_initial_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.0000000000000003e-06,
+        "cumulative_time": 0.022082375
+      },
+      {
+        "function": "approximation/utils.py:53::get_init_U",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 8.9374e-05,
+        "cumulative_time": 0.022079917
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 300,
+        "total_calls": 300,
+        "total_time": 0.00064988,
+        "cumulative_time": 0.014576287
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:32::get_shifted",
+        "primitive_calls": 1500,
+        "total_calls": 1500,
+        "total_time": 0.003888003,
+        "cumulative_time": 0.004239874
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:42::b1",
+        "primitive_calls": 600,
+        "total_calls": 600,
+        "total_time": 0.0005688500000000001,
+        "cumulative_time": 0.0025159120000000004
+      },
+      {
+        "function": "models.py:55::get_rlw",
+        "primitive_calls": 90300,
+        "total_calls": 90300,
+        "total_time": 0.0020758950000000003,
+        "cumulative_time": 0.0020758950000000003
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 3.7619e-05,
+        "cumulative_time": 0.001827994
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:49::b2",
+        "primitive_calls": 600,
+        "total_calls": 600,
+        "total_time": 0.00030957,
+        "cumulative_time": 0.001827716
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 8.585e-06,
+        "cumulative_time": 0.001707792
+      },
+      {
+        "function": "approximation/storage.py:146::load_latest_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.333e-06,
+        "cumulative_time": 0.0006949580000000001
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.9208e-05,
+        "cumulative_time": 0.000585833
+      },
+      {
+        "function": "approximation/storage.py:73::prepare_storage",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 4.002e-06,
+        "cumulative_time": 0.00030012500000000004
+      },
+      {
+        "function": "approximation/storage.py:40::get_run_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 2.458e-06,
+        "cumulative_time": 0.000292417
+      }
+    ],
+    "top_tottime_project": [
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.194299098,
+        "cumulative_time": 1.9998927030000002
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.10236186500000001,
+        "cumulative_time": 0.23181978600000003
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.060133005,
+        "cumulative_time": 2.217606129
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:21::next_layer",
+        "primitive_calls": 300,
+        "total_calls": 300,
+        "total_time": 0.024087414,
+        "cumulative_time": 0.09827435000000001
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.008599047,
+        "cumulative_time": 2.1589278380000003
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:32::get_shifted",
+        "primitive_calls": 1500,
+        "total_calls": 1500,
+        "total_time": 0.003888003,
+        "cumulative_time": 0.004239874
+      },
+      {
+        "function": "models.py:55::get_rlw",
+        "primitive_calls": 90300,
+        "total_calls": 90300,
+        "total_time": 0.0020758950000000003,
+        "cumulative_time": 0.0020758950000000003
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:128::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.0013970690000000001,
+        "cumulative_time": 2.284493958
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 300,
+        "total_calls": 300,
+        "total_time": 0.00064988,
+        "cumulative_time": 0.014576287
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:42::b1",
+        "primitive_calls": 600,
+        "total_calls": 600,
+        "total_time": 0.0005688500000000001,
+        "cumulative_time": 0.0025159120000000004
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:49::b2",
+        "primitive_calls": 600,
+        "total_calls": 600,
+        "total_time": 0.00030957,
+        "cumulative_time": 0.001827716
+      },
+      {
+        "function": "models.py:52::f_xx",
+        "primitive_calls": 4200,
+        "total_calls": 4200,
+        "total_time": 0.00023954500000000002,
+        "cumulative_time": 0.00023954500000000002
+      },
+      {
+        "function": "approximation/utils.py:53::get_init_U",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 8.9374e-05,
+        "cumulative_time": 0.022079917
+      },
+      {
+        "function": "approximation/utils.py:26::merged_max",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 7.2156e-05,
+        "cumulative_time": 0.00011295700000000001
+      },
+      {
+        "function": "approximation/storage.py:106::should_save_layer",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 6.1871e-05,
+        "cumulative_time": 8.2583e-05
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 3.7619e-05,
+        "cumulative_time": 0.001827994
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.9208e-05,
+        "cumulative_time": 0.000585833
+      },
+      {
+        "function": "approximation/storage.py:36::get_data_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 1.2291000000000001e-05,
+        "cumulative_time": 0.000279459
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 8.585e-06,
+        "cumulative_time": 0.001707792
+      },
+      {
+        "function": "approximation/storage.py:48::_normalize_json_value",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 5.62e-06,
+        "cumulative_time": 7.208e-06
+      }
+    ],
+    "top_cumulative_overall": [
+      {
+        "function": "approximation/quadratic_approximation.py:128::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.0013970690000000001,
+        "cumulative_time": 2.284493958
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.060133005,
+        "cumulative_time": 2.217606129
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 100,
+        "total_calls": 100,
+        "total_time": 0.008599047,
+        "cumulative_time": 2.1589278380000003
+      },
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.194299098,
+        "cumulative_time": 1.9998927030000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:605::deferring_binary_op",
+        "primitive_calls": 155005,
+        "total_calls": 155005,
+        "total_time": 0.29400611200000004,
+        "cumulative_time": 1.70323174
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufuncs.py:2597::power",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.041516152,
+        "cumulative_time": 0.970966956
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/lax/lax.py:888::integer_pow",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.008290085,
+        "cumulative_time": 0.49713023800000006
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:634::bind",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.015652052,
+        "cumulative_time": 0.48884015300000005
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufunc_api.py:175::__call__",
+        "primitive_calls": 62002,
+        "total_calls": 62002,
+        "total_time": 0.271336839,
+        "cumulative_time": 0.41519239
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.026378819,
+        "cumulative_time": 0.34054366
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:656::bind_with_trace",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.019548469000000002,
+        "cumulative_time": 0.299878409
+      },
+      {
+        "function": "~:0::<built-in method builtins.any>",
+        "primitive_calls": 155305,
+        "total_calls": 155305,
+        "total_time": 0.055078753,
+        "cumulative_time": 0.284864418
+      },
+      {
+        "function": "~:0::<jaxlib.utils.safe_map>",
+        "primitive_calls": 93003,
+        "total_calls": 93003,
+        "total_time": 0.024440240000000002,
+        "cumulative_time": 0.25181130100000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:99::promote_dtypes_numeric",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.019547153,
+        "cumulative_time": 0.24912678400000002
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.10236186500000001,
+        "cumulative_time": 0.23181978600000003
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:164::check_arraylike",
+        "primitive_calls": 93003,
+        "total_calls": 93003,
+        "total_time": 0.033441395,
+        "cumulative_time": 0.21313431900000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1820::get_aval",
+        "primitive_calls": 62002,
+        "total_calls": 62002,
+        "total_time": 0.019993991000000003,
+        "cumulative_time": 0.19779005600000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1199::process_primitive",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.020546443,
+        "cumulative_time": 0.17289795300000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/array.py:1123::_get_aval_array",
+        "primitive_calls": 62002,
+        "total_calls": 62002,
+        "total_time": 0.019576080000000003,
+        "cumulative_time": 0.172773629
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/util.py:267::wrapper",
+        "primitive_calls": 93003,
+        "total_calls": 93003,
+        "total_time": 0.066079183,
+        "cumulative_time": 0.163032574
+      }
+    ],
+    "top_tottime_overall": [
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:605::deferring_binary_op",
+        "primitive_calls": 155005,
+        "total_calls": 155005,
+        "total_time": 0.29400611200000004,
+        "cumulative_time": 1.70323174
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufunc_api.py:175::__call__",
+        "primitive_calls": 62002,
+        "total_calls": 62002,
+        "total_time": 0.271336839,
+        "cumulative_time": 0.41519239
+      },
+      {
+        "function": "models.py:108::sech4_wave_f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.194299098,
+        "cumulative_time": 1.9998927030000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dispatch.py:84::apply_primitive",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.11582958800000001,
+        "cumulative_time": 0.131514028
+      },
+      {
+        "function": "~:0::<built-in method builtins.isinstance>",
+        "primitive_calls": 1251965,
+        "total_calls": 1251965,
+        "total_time": 0.10945307100000001,
+        "cumulative_time": 0.109652841
+      },
+      {
+        "function": "models.py:104::sech",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.10236186500000001,
+        "cumulative_time": 0.23181978600000003
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/array.py:631::_value",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.07162676200000001,
+        "cumulative_time": 0.102061469
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/util.py:267::wrapper",
+        "primitive_calls": 93003,
+        "total_calls": 93003,
+        "total_time": 0.066079183,
+        "cumulative_time": 0.163032574
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dtypes.py:978::dtype",
+        "primitive_calls": 124004,
+        "total_calls": 124004,
+        "total_time": 0.060222620000000004,
+        "cumulative_time": 0.10669112500000001
+      },
+      {
+        "function": "models.py:49::f",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.060133005,
+        "cumulative_time": 2.217606129
+      },
+      {
+        "function": "~:0::<built-in method builtins.any>",
+        "primitive_calls": 155305,
+        "total_calls": 155305,
+        "total_time": 0.055078753,
+        "cumulative_time": 0.284864418
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:121::_arraylike",
+        "primitive_calls": 186006,
+        "total_calls": 186006,
+        "total_time": 0.047461777000000004,
+        "cumulative_time": 0.108295471
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/ufuncs.py:2597::power",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.041516152,
+        "cumulative_time": 0.970966956
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/lax/lax.py:1623::_convert_element_type",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.036731103,
+        "cumulative_time": 0.10312019800000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:167::<genexpr>",
+        "primitive_calls": 279009,
+        "total_calls": 279009,
+        "total_time": 0.036493549,
+        "cumulative_time": 0.14478902000000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/util.py:164::check_arraylike",
+        "primitive_calls": 93003,
+        "total_calls": 93003,
+        "total_time": 0.033441395,
+        "cumulative_time": 0.21313431900000002
+      },
+      {
+        "function": "~:0::<built-in method builtins.hasattr>",
+        "primitive_calls": 403021,
+        "total_calls": 403021,
+        "total_time": 0.028086698,
+        "cumulative_time": 0.028086698
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.026378819,
+        "cumulative_time": 0.34054366
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dtypes.py:1033::lattice_result_type",
+        "primitive_calls": 31001,
+        "total_calls": 31001,
+        "total_time": 0.026106591000000002,
+        "cumulative_time": 0.11474698100000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/sharding_impls.py:136::__eq__",
+        "primitive_calls": 62002,
+        "total_calls": 62002,
+        "total_time": 0.024727185000000002,
+        "cumulative_time": 0.038253982000000006
+      }
+    ]
+  },
+  {
+    "scheme": "linear",
+    "config": "default_custom",
+    "elapsed_seconds": 12.691608749999432,
+    "errors": {
+      "L_2": 4.087153516281413e-13,
+      "L_inf": 4.227729277772596e-13
+    },
+    "top_cumulative_project": [
+      {
+        "function": "approximation/linear_approximation.py:86::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 6.2669e-05,
+        "cumulative_time": 12.691574834
+      },
+      {
+        "function": "approximation/linear_approximation.py:25::next_layer",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.000832061,
+        "cumulative_time": 12.688960748000001
+      },
+      {
+        "function": "models.py:20::<lambda>",
+        "primitive_calls": 2080,
+        "total_calls": 2080,
+        "total_time": 0.004028041,
+        "cumulative_time": 12.6857734
+      },
+      {
+        "function": "models.py:91::get_rlw",
+        "primitive_calls": 510,
+        "total_calls": 510,
+        "total_time": 0.000860856,
+        "cumulative_time": 12.39565061
+      },
+      {
+        "function": "models.py:99::custom_f",
+        "primitive_calls": 3171,
+        "total_calls": 3171,
+        "total_time": 0.008724510000000001,
+        "cumulative_time": 9.79156741
+      },
+      {
+        "function": "models.py:88::f_xx",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 1.6455e-05,
+        "cumulative_time": 0.29160424700000004
+      },
+      {
+        "function": "models.py:85::f",
+        "primitive_calls": 1091,
+        "total_calls": 1091,
+        "total_time": 0.000381553,
+        "cumulative_time": 0.000820532
+      },
+      {
+        "function": "approximation/storage.py:163::load_latest_checkpoint_or_initial",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.1240000000000002e-06,
+        "cumulative_time": 0.0007422500000000001
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 4.3873000000000005e-05,
+        "cumulative_time": 0.000720707
+      },
+      {
+        "function": "approximation/storage.py:146::load_latest_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.041e-06,
+        "cumulative_time": 0.000706584
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 7.0420000000000005e-06,
+        "cumulative_time": 0.000606958
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 9.541e-06,
+        "cumulative_time": 0.000592542
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 8.249e-06,
+        "cumulative_time": 0.000589333
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.000179781,
+        "cumulative_time": 0.000543417
+      },
+      {
+        "function": "approximation/utils.py:38::get_rlw_model_from_args",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.4980000000000002e-06,
+        "cumulative_time": 0.00035941600000000004
+      },
+      {
+        "function": "models.py:65::__init__",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 4.459e-06,
+        "cumulative_time": 0.000354209
+      },
+      {
+        "function": "models.py:15::nth_partial",
+        "primitive_calls": 5,
+        "total_calls": 5,
+        "total_time": 9e-06,
+        "cumulative_time": 0.00034975
+      },
+      {
+        "function": "approximation/storage.py:40::get_run_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 2.542e-06,
+        "cumulative_time": 0.000299459
+      },
+      {
+        "function": "approximation/storage.py:36::get_data_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 1.2413000000000001e-05,
+        "cumulative_time": 0.00028575000000000003
+      },
+      {
+        "function": "approximation/storage.py:73::prepare_storage",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.1660000000000003e-06,
+        "cumulative_time": 0.000277958
+      }
+    ],
+    "top_tottime_project": [
+      {
+        "function": "models.py:99::custom_f",
+        "primitive_calls": 3171,
+        "total_calls": 3171,
+        "total_time": 0.008724510000000001,
+        "cumulative_time": 9.79156741
+      },
+      {
+        "function": "models.py:20::<lambda>",
+        "primitive_calls": 2080,
+        "total_calls": 2080,
+        "total_time": 0.004028041,
+        "cumulative_time": 12.6857734
+      },
+      {
+        "function": "models.py:91::get_rlw",
+        "primitive_calls": 510,
+        "total_calls": 510,
+        "total_time": 0.000860856,
+        "cumulative_time": 12.39565061
+      },
+      {
+        "function": "approximation/linear_approximation.py:25::next_layer",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.000832061,
+        "cumulative_time": 12.688960748000001
+      },
+      {
+        "function": "models.py:85::f",
+        "primitive_calls": 1091,
+        "total_calls": 1091,
+        "total_time": 0.000381553,
+        "cumulative_time": 0.000820532
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.000179781,
+        "cumulative_time": 0.000543417
+      },
+      {
+        "function": "approximation/linear_approximation.py:86::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 6.2669e-05,
+        "cumulative_time": 12.691574834
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 4.3873000000000005e-05,
+        "cumulative_time": 0.000720707
+      },
+      {
+        "function": "models.py:88::f_xx",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 1.6455e-05,
+        "cumulative_time": 0.29160424700000004
+      },
+      {
+        "function": "approximation/storage.py:36::get_data_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 1.2413000000000001e-05,
+        "cumulative_time": 0.00028575000000000003
+      },
+      {
+        "function": "approximation/utils.py:53::get_init_U",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.0414e-05,
+        "cumulative_time": 3.2625e-05
+      },
+      {
+        "function": "approximation/utils.py:26::merged_max",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 9.791e-06,
+        "cumulative_time": 1.8625000000000002e-05
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 9.541e-06,
+        "cumulative_time": 0.000592542
+      },
+      {
+        "function": "models.py:15::nth_partial",
+        "primitive_calls": 5,
+        "total_calls": 5,
+        "total_time": 9e-06,
+        "cumulative_time": 0.00034975
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 8.249e-06,
+        "cumulative_time": 0.000589333
+      },
+      {
+        "function": "approximation/storage.py:106::should_save_layer",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 7.4140000000000005e-06,
+        "cumulative_time": 1.0583e-05
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 7.0420000000000005e-06,
+        "cumulative_time": 0.000606958
+      },
+      {
+        "function": "approximation/storage.py:48::_normalize_json_value",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 4.625000000000001e-06,
+        "cumulative_time": 6.8330000000000005e-06
+      },
+      {
+        "function": "models.py:65::__init__",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 4.459e-06,
+        "cumulative_time": 0.000354209
+      },
+      {
+        "function": "approximation/utils.py:38::get_rlw_model_from_args",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.4980000000000002e-06,
+        "cumulative_time": 0.00035941600000000004
+      }
+    ],
+    "top_cumulative_overall": [
+      {
+        "function": "approximation/linear_approximation.py:86::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 6.2669e-05,
+        "cumulative_time": 12.691574834
+      },
+      {
+        "function": "approximation/linear_approximation.py:25::next_layer",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.000832061,
+        "cumulative_time": 12.688960748000001
+      },
+      {
+        "function": "models.py:20::<lambda>",
+        "primitive_calls": 2080,
+        "total_calls": 2080,
+        "total_time": 0.004028041,
+        "cumulative_time": 12.6857734
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/traceback_util.py:194::reraise_with_filtered_traceback",
+        "primitive_calls": 2092,
+        "total_calls": 19190,
+        "total_time": 0.024449767,
+        "cumulative_time": 12.663742557
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api.py:466::grad_f",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.002213009,
+        "cumulative_time": 12.661527538000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api.py:527::value_and_grad_f",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.032688059000000005,
+        "cumulative_time": 12.656157885
+      },
+      {
+        "function": "models.py:91::get_rlw",
+        "primitive_calls": 510,
+        "total_calls": 510,
+        "total_time": 0.000860856,
+        "cumulative_time": 12.39565061
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api.py:2201::_vjp",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.027660776,
+        "cumulative_time": 11.963042387000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:279::linearize",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.007802405,
+        "cumulative_time": 11.908359717000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:235::direct_linearize",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.07180594400000001,
+        "cumulative_time": 11.904238243
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/linear_util.py:210::call_wrapped",
+        "primitive_calls": 2080,
+        "total_calls": 21795,
+        "total_time": 0.015219912,
+        "cumulative_time": 11.655547866000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api_util.py:86::flatten_fun_nokwargs",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.006457132,
+        "cumulative_time": 11.654552502000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api_util.py:252::_argnums_partial",
+        "primitive_calls": 2080,
+        "total_calls": 5180,
+        "total_time": 0.008853653000000001,
+        "cumulative_time": 11.650220246
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:634::bind",
+        "primitive_calls": 23941,
+        "total_calls": 116325,
+        "total_time": 0.08207095,
+        "cumulative_time": 10.092524008
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 23941,
+        "total_calls": 116325,
+        "total_time": 0.144526503,
+        "cumulative_time": 9.959823499
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:656::bind_with_trace",
+        "primitive_calls": 23941,
+        "total_calls": 178649,
+        "total_time": 0.17527519700000002,
+        "cumulative_time": 9.911538576
+      },
+      {
+        "function": "models.py:99::custom_f",
+        "primitive_calls": 3171,
+        "total_calls": 3171,
+        "total_time": 0.008724510000000001,
+        "cumulative_time": 9.79156741
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:1146::op",
+        "primitive_calls": 8320,
+        "total_calls": 8320,
+        "total_time": 0.007448775,
+        "cumulative_time": 9.7828429
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:605::deferring_binary_op",
+        "primitive_calls": 8320,
+        "total_calls": 8320,
+        "total_time": 0.00808886,
+        "cumulative_time": 9.727662769
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:780::process_primitive",
+        "primitive_calls": 18170,
+        "total_calls": 59774,
+        "total_time": 0.237787089,
+        "cumulative_time": 9.676688201000001
+      }
+    ],
+    "top_tottime_overall": [
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/util.py:267::wrapper",
+        "primitive_calls": 1124145,
+        "total_calls": 1124145,
+        "total_time": 0.675650846,
+        "cumulative_time": 1.3181929030000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1820::get_aval",
+        "primitive_calls": 752270,
+        "total_calls": 1042926,
+        "total_time": 0.436447389,
+        "cumulative_time": 2.3059038910000003
+      },
+      {
+        "function": "~:0::<built-in method builtins.isinstance>",
+        "primitive_calls": 4665380,
+        "total_calls": 4741219,
+        "total_time": 0.374000092,
+        "cumulative_time": 0.5140337500000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:2226::__init__",
+        "primitive_calls": 370872,
+        "total_calls": 370872,
+        "total_time": 0.33143050500000004,
+        "cumulative_time": 1.077364436
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dispatch.py:84::apply_primitive",
+        "primitive_calls": 33750,
+        "total_calls": 33750,
+        "total_time": 0.27605777200000003,
+        "cumulative_time": 0.53356283
+      },
+      {
+        "function": "~:0::<jaxlib.utils.safe_map>",
+        "primitive_calls": 694734,
+        "total_calls": 711078,
+        "total_time": 0.26565625200000004,
+        "cumulative_time": 2.710840127
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:780::process_primitive",
+        "primitive_calls": 18170,
+        "total_calls": 59774,
+        "total_time": 0.237787089,
+        "cumulative_time": 9.676688201000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:970::linearize_from_jvp",
+        "primitive_calls": 3194,
+        "total_calls": 16614,
+        "total_time": 0.20429765100000002,
+        "cumulative_time": 6.6569222560000005
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:656::bind_with_trace",
+        "primitive_calls": 23941,
+        "total_calls": 178649,
+        "total_time": 0.17527519700000002,
+        "cumulative_time": 9.911538576
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/pjit.py:1591::_pjit_linearize",
+        "primitive_calls": 6750,
+        "total_calls": 14010,
+        "total_time": 0.173169757,
+        "cumulative_time": 1.373810521
+      },
+      {
+        "function": "~:0::<method 'get' of 'dict' objects>",
+        "primitive_calls": 1877647,
+        "total_calls": 1877647,
+        "total_time": 0.17009631900000002,
+        "cumulative_time": 0.170170236
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:204::replace",
+        "primitive_calls": 51632,
+        "total_calls": 51632,
+        "total_time": 0.152449372,
+        "cumulative_time": 0.294683338
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/sharding_impls.py:136::__eq__",
+        "primitive_calls": 335364,
+        "total_calls": 335364,
+        "total_time": 0.150580451,
+        "cumulative_time": 0.223934915
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/partial_eval.py:716::tracers_to_jaxpr",
+        "primitive_calls": 16614,
+        "total_calls": 16614,
+        "total_time": 0.146883589,
+        "cumulative_time": 0.40197049100000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 23941,
+        "total_calls": 116325,
+        "total_time": 0.144526503,
+        "cumulative_time": 9.959823499
+      },
+      {
+        "function": "/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/inspect.py:3120::_bind",
+        "primitive_calls": 38407,
+        "total_calls": 38407,
+        "total_time": 0.142544946,
+        "cumulative_time": 0.215841144
+      },
+      {
+        "function": "~:0::<built-in method builtins.hash>",
+        "primitive_calls": 387137,
+        "total_calls": 765452,
+        "total_time": 0.129667893,
+        "cumulative_time": 0.18275807400000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/array.py:1123::_get_aval_array",
+        "primitive_calls": 335264,
+        "total_calls": 335264,
+        "total_time": 0.12005885100000001,
+        "cumulative_time": 1.023584716
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1320::set_trace",
+        "primitive_calls": 537844,
+        "total_calls": 537844,
+        "total_time": 0.119773893,
+        "cumulative_time": 0.119773893
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/named_sharding.py:246::update",
+        "primitive_calls": 68156,
+        "total_calls": 68156,
+        "total_time": 0.11932031500000001,
+        "cumulative_time": 0.16412193800000002
+      }
+    ]
+  },
+  {
+    "scheme": "quadratic",
+    "config": "default_custom",
+    "elapsed_seconds": 53.20925904199248,
+    "errors": {
+      "L_2": 1.7153173132714403,
+      "L_inf": 1.7016156790133574
+    },
+    "top_cumulative_project": [
+      {
+        "function": "approximation/quadratic_approximation.py:128::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.00045966700000000003,
+        "cumulative_time": 53.209222666
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:21::next_layer",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 0.0048400100000000005,
+        "cumulative_time": 53.20577875
+      },
+      {
+        "function": "models.py:20::<lambda>",
+        "primitive_calls": 8720,
+        "total_calls": 8720,
+        "total_time": 0.017103613,
+        "cumulative_time": 53.188392733
+      },
+      {
+        "function": "models.py:91::get_rlw",
+        "primitive_calls": 2040,
+        "total_calls": 2040,
+        "total_time": 0.0036633110000000003,
+        "cumulative_time": 50.242062024000006
+      },
+      {
+        "function": "models.py:99::custom_f",
+        "primitive_calls": 11401,
+        "total_calls": 11401,
+        "total_time": 0.03730294,
+        "cumulative_time": 40.846435184
+      },
+      {
+        "function": "models.py:88::f_xx",
+        "primitive_calls": 560,
+        "total_calls": 560,
+        "total_time": 0.000207786,
+        "cumulative_time": 2.952936498
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:32::get_shifted",
+        "primitive_calls": 200,
+        "total_calls": 200,
+        "total_time": 0.001470139,
+        "cumulative_time": 2.1114327900000003
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:42::b1",
+        "primitive_calls": 80,
+        "total_calls": 80,
+        "total_time": 0.00016704100000000002,
+        "cumulative_time": 0.848197873
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:49::b2",
+        "primitive_calls": 80,
+        "total_calls": 80,
+        "total_time": 0.000125998,
+        "cumulative_time": 0.8432903730000001
+      },
+      {
+        "function": "models.py:85::f",
+        "primitive_calls": 2681,
+        "total_calls": 2681,
+        "total_time": 0.00115865,
+        "cumulative_time": 0.0030002510000000002
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 0.000181542,
+        "cumulative_time": 0.002963331
+      },
+      {
+        "function": "approximation/storage.py:163::load_latest_checkpoint_or_initial",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.5e-06,
+        "cumulative_time": 0.0007503750000000001
+      },
+      {
+        "function": "approximation/storage.py:146::load_latest_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.4150000000000003e-06,
+        "cumulative_time": 0.000717292
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 7.622000000000001e-06,
+        "cumulative_time": 0.000671082
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 9.332e-06,
+        "cumulative_time": 0.00065275
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.0668e-05,
+        "cumulative_time": 0.0006015
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.00016352400000000002,
+        "cumulative_time": 0.00047854300000000006
+      },
+      {
+        "function": "approximation/utils.py:38::get_rlw_model_from_args",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 2.7500000000000004e-06,
+        "cumulative_time": 0.000339042
+      },
+      {
+        "function": "approximation/storage.py:40::get_run_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 2.2080000000000003e-06,
+        "cumulative_time": 0.00033766700000000005
+      },
+      {
+        "function": "models.py:65::__init__",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 3.875e-06,
+        "cumulative_time": 0.000335875
+      }
+    ],
+    "top_tottime_project": [
+      {
+        "function": "models.py:99::custom_f",
+        "primitive_calls": 11401,
+        "total_calls": 11401,
+        "total_time": 0.03730294,
+        "cumulative_time": 40.846435184
+      },
+      {
+        "function": "models.py:20::<lambda>",
+        "primitive_calls": 8720,
+        "total_calls": 8720,
+        "total_time": 0.017103613,
+        "cumulative_time": 53.188392733
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:21::next_layer",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 0.0048400100000000005,
+        "cumulative_time": 53.20577875
+      },
+      {
+        "function": "models.py:91::get_rlw",
+        "primitive_calls": 2040,
+        "total_calls": 2040,
+        "total_time": 0.0036633110000000003,
+        "cumulative_time": 50.242062024000006
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:32::get_shifted",
+        "primitive_calls": 200,
+        "total_calls": 200,
+        "total_time": 0.001470139,
+        "cumulative_time": 2.1114327900000003
+      },
+      {
+        "function": "models.py:85::f",
+        "primitive_calls": 2681,
+        "total_calls": 2681,
+        "total_time": 0.00115865,
+        "cumulative_time": 0.0030002510000000002
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:128::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.00045966700000000003,
+        "cumulative_time": 53.209222666
+      },
+      {
+        "function": "models.py:88::f_xx",
+        "primitive_calls": 560,
+        "total_calls": 560,
+        "total_time": 0.000207786,
+        "cumulative_time": 2.952936498
+      },
+      {
+        "function": "approximation/utils.py:68::solve_pentadiagonal",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 0.000181542,
+        "cumulative_time": 0.002963331
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:42::b1",
+        "primitive_calls": 80,
+        "total_calls": 80,
+        "total_time": 0.00016704100000000002,
+        "cumulative_time": 0.848197873
+      },
+      {
+        "function": "approximation/utils.py:60::get_errors_1d",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 0.00016352400000000002,
+        "cumulative_time": 0.00047854300000000006
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:49::b2",
+        "primitive_calls": 80,
+        "total_calls": 80,
+        "total_time": 0.000125998,
+        "cumulative_time": 0.8432903730000001
+      },
+      {
+        "function": "approximation/storage.py:36::get_data_dir",
+        "primitive_calls": 4,
+        "total_calls": 4,
+        "total_time": 1.7585000000000002e-05,
+        "cumulative_time": 0.000325209
+      },
+      {
+        "function": "approximation/storage.py:134::load_layer_state",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.0668e-05,
+        "cumulative_time": 0.0006015
+      },
+      {
+        "function": "approximation/utils.py:53::get_init_U",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 1.0330000000000001e-05,
+        "cumulative_time": 3e-05
+      },
+      {
+        "function": "approximation/storage.py:118::save_checkpoint",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 9.332e-06,
+        "cumulative_time": 0.00065275
+      },
+      {
+        "function": "approximation/utils.py:26::merged_max",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 9.124000000000001e-06,
+        "cumulative_time": 1.6166e-05
+      },
+      {
+        "function": "models.py:15::nth_partial",
+        "primitive_calls": 5,
+        "total_calls": 5,
+        "total_time": 7.791e-06,
+        "cumulative_time": 0.00033200000000000005
+      },
+      {
+        "function": "approximation/storage.py:129::save_checkpoint_if_needed",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 7.622000000000001e-06,
+        "cumulative_time": 0.000671082
+      },
+      {
+        "function": "approximation/storage.py:106::should_save_layer",
+        "primitive_calls": 10,
+        "total_calls": 10,
+        "total_time": 7.5840000000000006e-06,
+        "cumulative_time": 1.071e-05
+      }
+    ],
+    "top_cumulative_overall": [
+      {
+        "function": "approximation/quadratic_approximation.py:128::compute_approximation",
+        "primitive_calls": 1,
+        "total_calls": 1,
+        "total_time": 0.00045966700000000003,
+        "cumulative_time": 53.209222666
+      },
+      {
+        "function": "approximation/quadratic_approximation.py:21::next_layer",
+        "primitive_calls": 40,
+        "total_calls": 40,
+        "total_time": 0.0048400100000000005,
+        "cumulative_time": 53.20577875
+      },
+      {
+        "function": "models.py:20::<lambda>",
+        "primitive_calls": 8720,
+        "total_calls": 8720,
+        "total_time": 0.017103613,
+        "cumulative_time": 53.188392733
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/traceback_util.py:194::reraise_with_filtered_traceback",
+        "primitive_calls": 8732,
+        "total_calls": 79424,
+        "total_time": 0.10591402000000001,
+        "cumulative_time": 53.088353713000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api.py:466::grad_f",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.009441695,
+        "cumulative_time": 53.080193808000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api.py:527::value_and_grad_f",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.13767131500000002,
+        "cumulative_time": 53.055783565000006
+      },
+      {
+        "function": "models.py:91::get_rlw",
+        "primitive_calls": 2040,
+        "total_calls": 2040,
+        "total_time": 0.0036633110000000003,
+        "cumulative_time": 50.242062024000006
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api.py:2201::_vjp",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.116203526,
+        "cumulative_time": 50.041498287
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:279::linearize",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.033902184,
+        "cumulative_time": 49.810401644
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:235::direct_linearize",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.296465625,
+        "cumulative_time": 49.791945038
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/linear_util.py:210::call_wrapped",
+        "primitive_calls": 8720,
+        "total_calls": 90720,
+        "total_time": 0.052758924000000006,
+        "cumulative_time": 48.755320726
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api_util.py:86::flatten_fun_nokwargs",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.026977340000000002,
+        "cumulative_time": 48.751075561
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/api_util.py:252::_argnums_partial",
+        "primitive_calls": 8720,
+        "total_calls": 21520,
+        "total_time": 0.03764174,
+        "cumulative_time": 48.733005735000006
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:634::bind",
+        "primitive_calls": 100560,
+        "total_calls": 485520,
+        "total_time": 0.33339343800000004,
+        "cumulative_time": 42.170935560000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 100560,
+        "total_calls": 485520,
+        "total_time": 0.5764253410000001,
+        "cumulative_time": 41.612018662000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:656::bind_with_trace",
+        "primitive_calls": 100560,
+        "total_calls": 740760,
+        "total_time": 0.7142751810000001,
+        "cumulative_time": 41.410216405
+      },
+      {
+        "function": "models.py:99::custom_f",
+        "primitive_calls": 11401,
+        "total_calls": 11401,
+        "total_time": 0.03730294,
+        "cumulative_time": 40.846435184
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:1146::op",
+        "primitive_calls": 34880,
+        "total_calls": 34880,
+        "total_time": 0.031127605000000003,
+        "cumulative_time": 40.809132244000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/numpy/array_methods.py:605::deferring_binary_op",
+        "primitive_calls": 34880,
+        "total_calls": 34880,
+        "total_time": 0.034550685000000005,
+        "cumulative_time": 40.576580153
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:780::process_primitive",
+        "primitive_calls": 75880,
+        "total_calls": 245040,
+        "total_time": 1.14393925,
+        "cumulative_time": 40.437616498000004
+      }
+    ],
+    "top_tottime_overall": [
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/util.py:267::wrapper",
+        "primitive_calls": 4684080,
+        "total_calls": 4684080,
+        "total_time": 2.797821271,
+        "cumulative_time": 5.448178993
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/dispatch.py:84::apply_primitive",
+        "primitive_calls": 141000,
+        "total_calls": 141000,
+        "total_time": 2.074305152,
+        "cumulative_time": 2.933934691
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1820::get_aval",
+        "primitive_calls": 3126920,
+        "total_calls": 4318920,
+        "total_time": 1.8320047400000001,
+        "cumulative_time": 9.57669136
+      },
+      {
+        "function": "~:0::<built-in method builtins.isinstance>",
+        "primitive_calls": 19428425,
+        "total_calls": 19745305,
+        "total_time": 1.5696831070000001,
+        "cumulative_time": 2.1692939190000002
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:2226::__init__",
+        "primitive_calls": 1542600,
+        "total_calls": 1542600,
+        "total_time": 1.2802699020000001,
+        "cumulative_time": 4.353920177
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:780::process_primitive",
+        "primitive_calls": 75880,
+        "total_calls": 245040,
+        "total_time": 1.14393925,
+        "cumulative_time": 40.437616498000004
+      },
+      {
+        "function": "~:0::<jaxlib.utils.safe_map>",
+        "primitive_calls": 2896040,
+        "total_calls": 2961320,
+        "total_time": 1.1364519260000001,
+        "cumulative_time": 11.111936843
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/ad.py:970::linearize_from_jvp",
+        "primitive_calls": 13920,
+        "total_calls": 69200,
+        "total_time": 0.9385196480000001,
+        "cumulative_time": 28.408643252
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:656::bind_with_trace",
+        "primitive_calls": 100560,
+        "total_calls": 740760,
+        "total_time": 0.7142751810000001,
+        "cumulative_time": 41.410216405
+      },
+      {
+        "function": "~:0::<method 'get' of 'dict' objects>",
+        "primitive_calls": 7780149,
+        "total_calls": 7780149,
+        "total_time": 0.7085819590000001,
+        "cumulative_time": 0.7085819590000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:204::replace",
+        "primitive_calls": 215400,
+        "total_calls": 215400,
+        "total_time": 0.6336709530000001,
+        "cumulative_time": 1.228141803
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/interpreters/partial_eval.py:716::tracers_to_jaxpr",
+        "primitive_calls": 69200,
+        "total_calls": 69200,
+        "total_time": 0.6172224310000001,
+        "cumulative_time": 1.6852281230000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/sharding_impls.py:136::__eq__",
+        "primitive_calls": 1403720,
+        "total_calls": 1403720,
+        "total_time": 0.60415125,
+        "cumulative_time": 0.9139693130000001
+      },
+      {
+        "function": "/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/inspect.py:3120::_bind",
+        "primitive_calls": 159920,
+        "total_calls": 159920,
+        "total_time": 0.5942574730000001,
+        "cumulative_time": 0.900961907
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:638::_true_bind",
+        "primitive_calls": 100560,
+        "total_calls": 485520,
+        "total_time": 0.5764253410000001,
+        "cumulative_time": 41.612018662000004
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/pjit.py:1591::_pjit_linearize",
+        "primitive_calls": 28200,
+        "total_calls": 58440,
+        "total_time": 0.53254561,
+        "cumulative_time": 5.152597406
+      },
+      {
+        "function": "~:0::<built-in method builtins.hash>",
+        "primitive_calls": 1617440,
+        "total_calls": 3198520,
+        "total_time": 0.5285736870000001,
+        "cumulative_time": 0.7534859960000001
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/array.py:1123::_get_aval_array",
+        "primitive_calls": 1403720,
+        "total_calls": 1403720,
+        "total_time": 0.522213082,
+        "cumulative_time": 4.286473461
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/named_sharding.py:246::update",
+        "primitive_calls": 290960,
+        "total_calls": 290960,
+        "total_time": 0.511437107,
+        "cumulative_time": 0.704245772
+      },
+      {
+        "function": ".venv/lib/python3.13/site-packages/jax/_src/core.py:1320::set_trace",
+        "primitive_calls": 2242240,
+        "total_calls": 2242240,
+        "total_time": 0.499932301,
+        "cumulative_time": 0.499932301
+      }
+    ]
+  }
+]

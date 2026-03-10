@@ -2,8 +2,6 @@ from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.sparse import diags
-from scipy.sparse.linalg import spsolve
 from tqdm import tqdm
 
 from consts import INF
@@ -20,6 +18,7 @@ from .utils import (
     build_cfg,
     get_errors_1d,
     get_rlw_model_from_args,
+    solve_pentadiagonal,
 )
 
 
@@ -73,12 +72,14 @@ def next_layer(rlw_model: RLWModel, U: NDArray[np.float64], t_ind: int, cfg: dic
     F[J - 2] = F[J - 2] - E[J - 2] * V[J]
     E[J - 2] = 0
 
-    M = diags(
-        [A[3:-1], B[2:-1], C[1:-1], D[1:-2], E[1:-3]],
-        offsets=[-2, -1, 0, 1, 2],
-        format="csc",
+    V[1:-1] = solve_pentadiagonal(
+        lower2=A[3:-1],
+        lower1=B[2:-1],
+        main=C[1:-1],
+        upper1=D[1:-2],
+        upper2=E[1:-3],
+        rhs=F[1:-1],
     )
-    V[1:-1] = spsolve(M, F[1:-1])
     return V
 
 

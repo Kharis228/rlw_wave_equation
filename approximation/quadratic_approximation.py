@@ -2,8 +2,6 @@ from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
-from scipy.sparse import diags
-from scipy.sparse.linalg import spsolve
 from tqdm import tqdm
 
 from consts import INF
@@ -15,7 +13,7 @@ from .storage import (
     prepare_storage,
     save_checkpoint_if_needed,
 )
-from .utils import Errors, build_cfg, get_errors_1d, get_rlw_model_from_args
+from .utils import Errors, build_cfg, get_errors_1d, get_rlw_model_from_args, solve_pentadiagonal
 
 EPS = 1e-9
 
@@ -116,12 +114,14 @@ def next_layer(rlw_model: RLWModel, U_n: NDArray[np.float64], U_guess: NDArray[n
     F[J - 2] = F[J - 2] - E[J - 2] * V[J]
     E[J - 2] = 0
 
-    M = diags(
-        [A[3:-1], B[2:-1], C[1:-1], D[1:-2], E[1:-3]],
-        offsets=[-2, -1, 0, 1, 2],
-        format="csc",
+    V[1:-1] = solve_pentadiagonal(
+        lower2=A[3:-1],
+        lower1=B[2:-1],
+        main=C[1:-1],
+        upper1=D[1:-2],
+        upper2=E[1:-3],
+        rhs=F[1:-1],
     )
-    V[1:-1] = spsolve(M, F[1:-1])
     return V
 
 
@@ -140,7 +140,6 @@ def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
         while True:
             new_U_j = next_layer(rlw_model, layer_state.U, new_U, i, cfg)
             max_diff = np.max(np.abs(new_U_j - new_U))
-            # print(max_diff)
             if max_diff < EPS:
                 break
             new_U = new_U_j

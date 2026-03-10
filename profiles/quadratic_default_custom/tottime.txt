@@ -1,0 +1,28 @@
+         164123234 function calls (156414180 primitive calls) in 53.042 seconds
+
+   Ordered by: internal time
+   List reduced from 795 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  4684080    2.798    0.000    5.448    0.000 util.py:267(wrapper)
+   141000    2.074    0.000    2.934    0.000 dispatch.py:84(apply_primitive)
+4318920/3126920    1.832    0.000    9.577    0.000 core.py:1820(get_aval)
+19745305/19428425    1.570    0.000    2.169    0.000 {built-in method builtins.isinstance}
+  1542600    1.280    0.000    4.354    0.000 core.py:2226(__init__)
+245040/75880    1.144    0.000   40.438    0.001 ad.py:780(process_primitive)
+2961320/2896040    1.136    0.000   11.112    0.000 {jaxlib.utils.safe_map}
+69200/13920    0.939    0.000   28.409    0.002 ad.py:970(linearize_from_jvp)
+740760/100560    0.714    0.000   41.410    0.000 core.py:656(bind_with_trace)
+  7780149    0.709    0.000    0.709    0.000 {method 'get' of 'dict' objects}
+   215400    0.634    0.000    1.228    0.000 core.py:204(replace)
+    69200    0.617    0.000    1.685    0.000 partial_eval.py:716(tracers_to_jaxpr)
+  1403720    0.604    0.000    0.914    0.000 sharding_impls.py:136(__eq__)
+   159920    0.594    0.000    0.901    0.000 inspect.py:3120(_bind)
+485520/100560    0.576    0.000   41.612    0.000 core.py:638(_true_bind)
+58440/28200    0.533    0.000    5.153    0.000 pjit.py:1591(_pjit_linearize)
+3198520/1617440    0.529    0.000    0.753    0.000 {built-in method builtins.hash}
+  1403720    0.522    0.000    4.286    0.000 array.py:1123(_get_aval_array)
+   290960    0.511    0.000    0.704    0.000 named_sharding.py:246(update)
+  2242240    0.500    0.000    0.500    0.000 core.py:1320(set_trace)
+
+

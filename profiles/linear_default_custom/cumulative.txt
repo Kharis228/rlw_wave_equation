@@ -1,0 +1,28 @@
+         39395801 function calls (37529083 primitive calls) in 12.651 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1270 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   12.692   12.692 linear_approximation.py:86(compute_approximation)
+       10    0.001    0.000   12.689    1.269 linear_approximation.py:25(next_layer)
+     2080    0.004    0.000   12.686    0.006 models.py:20(<lambda>)
+19190/2092    0.024    0.000   12.664    0.006 traceback_util.py:194(reraise_with_filtered_traceback)
+5180/2080    0.002    0.000   12.662    0.006 api.py:466(grad_f)
+5180/2080    0.033    0.000   12.656    0.006 api.py:527(value_and_grad_f)
+      510    0.001    0.000   12.396    0.024 models.py:91(get_rlw)
+5180/2080    0.028    0.000   11.963    0.006 api.py:2201(_vjp)
+5180/2080    0.008    0.000   11.908    0.006 ad.py:279(linearize)
+5180/2080    0.072    0.000   11.904    0.006 ad.py:235(direct_linearize)
+21795/2080    0.015    0.000   11.656    0.006 linear_util.py:210(call_wrapped)
+5180/2080    0.006    0.000   11.655    0.006 api_util.py:86(flatten_fun_nokwargs)
+5180/2080    0.009    0.000   11.650    0.006 api_util.py:252(_argnums_partial)
+116325/23941    0.082    0.000   10.093    0.000 core.py:634(bind)
+116325/23941    0.145    0.000    9.960    0.000 core.py:638(_true_bind)
+178649/23941    0.175    0.000    9.912    0.000 core.py:656(bind_with_trace)
+     3171    0.009    0.000    9.792    0.003 models.py:99(custom_f)
+     8320    0.007    0.000    9.783    0.001 array_methods.py:1146(op)
+     8320    0.008    0.000    9.728    0.001 array_methods.py:605(deferring_binary_op)
+59774/18170    0.238    0.000    9.677    0.001 ad.py:780(process_primitive)
+
+

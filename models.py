@@ -1,15 +1,21 @@
 from __future__ import annotations
 
+import math
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 
 import jax
 import jax.numpy as jnp
+from jax.core import Tracer
 
 jax.config.update("jax_enable_x64", True)
 
 
 ScalarFn = Callable[[float, float], float]
+
+SECH4_K = math.sqrt(13.0) / 26.0
+SECH4_C = 169.0 / 133.0
+SECH4_SCALE = 15.0 / 19.0
 
 
 def nth_partial(fun: ScalarFn, ns: list[int]) -> ScalarFn:
@@ -17,6 +23,7 @@ def nth_partial(fun: ScalarFn, ns: list[int]) -> ScalarFn:
     for i, n in enumerate(ns):
         for _ in range(n):
             g = jax.grad(g, argnums=i)
+    g = jax.jit(g)
     return lambda t, x: float(g(float(t), float(x)))
 
 
@@ -78,9 +85,9 @@ class MainFormulaRLWModel(RLWModel):
 
         self._f_xx = nth_partial(self._f, [0, 2])
         self._f_t = nth_partial(self._f, [1, 0])
-        self._f_xxt = nth_partial(self._f, [1, 2])
-        self._f_xxxxt = nth_partial(self._f, [1, 4])
-        self._f_x = nth_partial(self._f, [0, 1])
+        self._f_xxt = nth_partial(self._f, [1, 2]) if self.k_2 != 0.0 else None
+        self._f_xxxxt = nth_partial(self._f, [1, 4]) if self.k_4 != 0.0 else None
+        self._f_x = nth_partial(self._f, [0, 1]) if self.k_1 != 0.0 or self.mu != 0.0 else None
 
     def f(self, t: float, x: float) -> float:
         return float(self._f(float(t), float(x)))
@@ -90,10 +97,13 @@ class MainFormulaRLWModel(RLWModel):
 
     def get_rlw(self, t: float, x: float) -> float:
         u_t = self._f_t(t, x)
-        u_xxt = self._f_xxt(t, x)
-        u_xxxxt = self._f_xxxxt(t, x)
-        u_x = self._f_x(t, x)
-        return u_t - self.k_2 * u_xxt + self.k_4 * u_xxxxt + self.k_1 * u_x + self.mu * self.f(t, x) * u_x
+        u_xxt = self._f_xxt(t, x) if self._f_xxt is not None else 0.0
+        u_xxxxt = self._f_xxxxt(t, x) if self._f_xxxxt is not None else 0.0
+        needs_u_x = self.k_1 != 0.0 or self.mu != 0.0
+        u_x = self._f_x(t, x) if needs_u_x and self._f_x is not None else 0.0
+        nonlinear_term = self.mu * self.f(t, x) * u_x if self.mu != 0.0 else 0.0
+        transport_term = self.k_1 * u_x if self.k_1 != 0.0 else 0.0
+        return u_t - self.k_2 * u_xxt + self.k_4 * u_xxxxt + transport_term + nonlinear_term
 
 
 def custom_f(t: float, x: float) -> float:
@@ -102,11 +112,15 @@ def custom_f(t: float, x: float) -> float:
 
 
 def sech(x):
-    return 1.0 / jnp.cosh(x)
+    if isinstance(x, Tracer | jax.Array):
+        return 1.0 / jnp.cosh(x)
+    return 1.0 / math.cosh(float(x))
 
 
 def sech4_wave_f(t: float, x: float) -> float:
-    k = jnp.sqrt(13.0) / 26.0
-    c = 169.0 / 133.0
-    z = k * (float(x) - c * float(t))
-    return (15.0 / 19.0) * sech(z) ** 4
+    if isinstance(x, Tracer | jax.Array):
+        z = SECH4_K * (x - SECH4_C * t)
+        return SECH4_SCALE * sech(z) ** 4
+    z = SECH4_K * (float(x) - SECH4_C * float(t))
+    sech_z = 1.0 / math.cosh(z)
+    return SECH4_SCALE * sech_z * sech_z * sech_z * sech_z

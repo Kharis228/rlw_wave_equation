@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from scipy.linalg import solve_banded
 from numpy.typing import NDArray
 
 from models import MainFormulaRLWModel, RLWModel, ZeroRLWModel, custom_f, sech4_wave_f
@@ -61,4 +62,29 @@ def get_errors_1d(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: di
     return Errors(
         l_2=np.sqrt(cfg["H"]) * float(np.linalg.norm(e)),
         l_inf=float(np.max(e)),
+    )
+
+
+def solve_pentadiagonal(
+    lower2: NDArray[np.float64],
+    lower1: NDArray[np.float64],
+    main: NDArray[np.float64],
+    upper1: NDArray[np.float64],
+    upper2: NDArray[np.float64],
+    rhs: NDArray[np.float64],
+) -> NDArray[np.float64]:
+    n = rhs.size
+    ab = np.zeros((5, n), dtype=np.float64)
+    ab[0, 2:] = upper2
+    ab[1, 1:] = upper1
+    ab[2, :] = main
+    ab[3, :-1] = lower1
+    ab[4, :-2] = lower2
+    return solve_banded(
+        (2, 2),
+        ab,
+        rhs.copy(),
+        overwrite_ab=True,
+        overwrite_b=True,
+        check_finite=False,
     )
