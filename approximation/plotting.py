@@ -3,9 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import matplotlib
 import numpy as np
 from numpy.typing import NDArray
-import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -33,9 +34,7 @@ def _build_x(meta_data: dict[str, Any], size: int) -> NDArray[np.float64]:
     )
 
 
-def _build_exact(
-    meta_data: dict[str, Any], layer_state: LayerState
-) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+def _build_exact(meta_data: dict[str, Any], layer_state: LayerState) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     x = _build_x(meta_data, layer_state.U.shape[0])
     t = layer_state.layer * meta_data["TAU"]
     rlw_model = get_rlw_model_from_args(meta_data)
@@ -43,9 +42,7 @@ def _build_exact(
     return x, exact
 
 
-def plot_saved_layers_by_name(
-    name: str, save_path: str | Path | None = None, show: bool = False
-) -> Path:
+def plot_saved_layers_by_name(name: str, save_path: str | Path | None = None, show: bool = False) -> Path:
     meta_data = load_meta_data(name)
     checkpoint_paths = _get_checkpoint_paths(name)
     if save_path is None:

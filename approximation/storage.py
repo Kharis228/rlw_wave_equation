@@ -12,7 +12,6 @@ from models import RLWModel
 
 from .utils import Errors, get_init_U
 
-
 IMPORTANT_ARG_KEYS = (
     "X_L",
     "X_R",
@@ -49,7 +48,7 @@ def get_checkpoints_dir(name: str) -> Path:
 def _normalize_json_value(value: Any) -> Any:
     if isinstance(value, dict):
         return {str(key): _normalize_json_value(val) for key, val in value.items()}
-    if isinstance(value, (list, tuple)):
+    if isinstance(value, list | tuple):
         return [_normalize_json_value(item) for item in value]
     if isinstance(value, np.generic):
         return value.item()
@@ -61,9 +60,7 @@ def build_meta_data(args: dict[str, Any]) -> dict[str, Any]:
 
 
 def _write_json(path: Path, data: dict[str, Any]) -> None:
-    path.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def load_meta_data(name: str) -> dict[str, Any]:
@@ -81,9 +78,7 @@ def prepare_storage(args: dict[str, Any], warm_restart: bool) -> Path:
     checkpoints_dir.mkdir(parents=True, exist_ok=True)
     meta_path = run_dir / "meta_data.json"
 
-    assert (
-        warm_restart
-    ), "Warm restart is required to prepare storage. Set WARM_RESTART to True in args."
+    assert warm_restart, "Warm restart is required to prepare storage. Set WARM_RESTART to True in args."
     if warm_restart:
         if meta_path.exists():
             validate_warm_restart_args(args)
@@ -102,15 +97,11 @@ def validate_warm_restart_args(args: dict[str, Any]) -> None:
     mismatches = []
     for key in IMPORTANT_ARG_KEYS:
         if meta_data.get(key) != current_meta_data.get(key):
-            mismatches.append(
-                f"{key}: saved={meta_data.get(key)!r}, current={current_meta_data.get(key)!r}"
-            )
+            mismatches.append(f"{key}: saved={meta_data.get(key)!r}, current={current_meta_data.get(key)!r}")
 
     if mismatches:
         mismatch_text = "; ".join(mismatches)
-        raise ValueError(
-            f"Warm restart args mismatch for run '{args['NAME']}': {mismatch_text}"
-        )
+        raise ValueError(f"Warm restart args mismatch for run '{args['NAME']}': {mismatch_text}")
 
 
 def should_save_layer(layer: int, args: dict[str, Any]) -> bool:
@@ -135,6 +126,7 @@ def save_checkpoint(name: str, layer_state: LayerState) -> None:
         l_inf=layer_state.errors.l_inf,
     )
 
+
 def save_checkpoint_if_needed(args: dict[str, Any], layer_state: LayerState) -> None:
     if should_save_layer(layer_state.layer, args):
         save_checkpoint(args["NAME"], layer_state)
@@ -150,7 +142,6 @@ def load_layer_state(checkpoint_path: Path) -> LayerState:
                 l_inf=float(data["l_inf"]),
             ),
         )
-
 
 
 def load_latest_checkpoint(name: str) -> LayerState | None:
@@ -170,9 +161,7 @@ def get_initial_layer_state(rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerSt
     )
 
 
-def load_latest_checkpoint_or_initial(
-    rlw_model: RLWModel, cfg: dict[str, Any]
-) -> LayerState:
+def load_latest_checkpoint_or_initial(rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerState:
     layer_state = load_latest_checkpoint(cfg["NAME"])
     if layer_state is not None:
         return layer_state

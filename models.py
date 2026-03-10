@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Callable
+from collections.abc import Callable
 
 import jax
 import jax.numpy as jnp
+
 jax.config.update("jax_enable_x64", True)
 
 
@@ -97,7 +98,8 @@ class MainFormulaRLWModel(RLWModel):
 
 def custom_f(t: float, x: float) -> float:
     # return 3.0 + 2.73 * x + 1.32 * t
-    return 3.0 + 2.73 * x ** 2 + 1.32 * t
+    return 3.0 + 2.73 * x**2 + 1.32 * t
+
 
 def sech(x):
     return 1.0 / jnp.cosh(x)
