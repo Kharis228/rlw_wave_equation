@@ -4,20 +4,20 @@ INF = 1e18
 
 DEFAULT_SECH4_ARGS: dict[str, Any] = {
     "NAME": "default_sech4_v8",
-    "X_L": -40.0,
-    "X_R": 40.0,
+    "X_L": -10.0,
+    "X_R": 10.0,
     "T": 120.0,
     "N": 300,
     "J": 300,
-    "K_2": 1.0,
-    "K_4": 1.0,
+    "K_2": 0.0,
+    "K_4": 0.0,
     "K_1": 1.0,
-    "NU": 1.0,
+    "NU": 0.0,
     "MODEL": "zero",
     "F": "sech4",
     "SHOW_PROGRESS": True,
-    "SAVE_EVERY": 50,
-    "SAVE_LAYERS": [1, 10, 30],
+    "SAVE_EVERY": 1,
+    "SAVE_LAYERS": (),
     "WARM_RESTART": False,
 }
 

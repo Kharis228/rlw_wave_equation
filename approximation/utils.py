@@ -2,8 +2,8 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-from scipy.linalg import solve_banded
 from numpy.typing import NDArray
+from scipy.linalg import solve_banded
 
 from models import MainFormulaRLWModel, RLWModel, ZeroRLWModel, custom_f, sech4_wave_f
 

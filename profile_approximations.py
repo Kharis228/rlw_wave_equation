@@ -74,11 +74,7 @@ def write_stats_text(profile: cProfile.Profile, output_path: Path, sort_key: str
 def print_entries(title: str, entries: list[dict[str, Any]], time_key: str) -> None:
     print(f"  {title}:")
     for entry in entries:
-        print(
-            "   "
-            f"{entry['function']} | {time_key}={entry[time_key]:.3f}s | "
-            f"cum={entry['cumulative_time']:.3f}s | calls={entry['total_calls']}"
-        )
+        print(f"   {entry['function']} | {time_key}={entry[time_key]:.3f}s | cum={entry['cumulative_time']:.3f}s | calls={entry['total_calls']}")
 
 
 def profile_run(
@@ -137,10 +133,7 @@ def main() -> None:
         print("\n\n")
         print(run_title)
         print("=" * len(run_title))
-        print(
-            f"elapsed={summary['elapsed_seconds']:.3f}s, "
-            f"L_inf={summary['errors']['L_inf']:.6g}"
-        )
+        print(f"elapsed={summary['elapsed_seconds']:.3f}s, L_inf={summary['errors']['L_inf']:.6g}")
         print(f"  hottest cumulative: {hottest_cumulative['function']} ({hottest_cumulative['cumulative_time']:.3f}s)")
         print(f"  hottest self time: {hottest_tottime['function']} ({hottest_tottime['total_time']:.3f}s)")
         print_entries("top project cumulative", summary["top_cumulative_project"][:PRINT_TOP_N], "cumulative_time")

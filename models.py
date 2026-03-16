@@ -5,8 +5,6 @@ from abc import ABC, abstractmethod
 from collections.abc import Callable
 
 import jax
-import jax.numpy as jnp
-from jax.core import Tracer
 
 jax.config.update("jax_enable_x64", True)
 
@@ -107,7 +105,7 @@ class MainFormulaRLWModel(RLWModel):
 
 
 def custom_f(t: float, x: float) -> float:
-    return 3.0 + 1.0 * x ** 2 + 1.32 * t
+    return 3.0 + 1.0 * x**2 + 1.32 * t
 
 
 def sech(x):

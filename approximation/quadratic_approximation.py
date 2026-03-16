@@ -29,7 +29,7 @@ def next_layer(rlw_model: RLWModel, U_n: NDArray[np.float64], U_guess: NDArray[n
     K_4 = cfg["K_4"]
     NU = cfg["NU"]
     J = cfg["J"]
-    
+
     def get_shifted(
         U: NDArray[np.float64],
         t_ind: int,
@@ -64,13 +64,8 @@ def next_layer(rlw_model: RLWModel, U_n: NDArray[np.float64], U_guess: NDArray[n
     nonlinear_C = alpha * b2_mid
     nonlinear_D = alpha * (b2_mid + b1_mid)
     U_guess_m1, U_guess_p1 = get_shifted(U_guess, n + 1)
-    nonlinear_rhs = (
-        nonlinear_B * U_guess_m1
-        + nonlinear_C * U_guess
-        + nonlinear_D * U_guess_p1
-        - q_mid
-    )
-    
+    nonlinear_rhs = nonlinear_B * U_guess_m1 + nonlinear_C * U_guess + nonlinear_D * U_guess_p1 - q_mid
+
     U_left = 2 * U_n[0] - U_n[1] + H**2 * rlw_model.f_xx(n * TAU, X_L)
     U_right = 2 * U_n[J] - U_n[J - 1] + H**2 * rlw_model.f_xx(n * TAU, X_R)
     U_p1 = np.concatenate((U_n[1:], [U_right]))
@@ -136,14 +131,14 @@ def compute_approximation(args: dict[str, Any] | None = None) -> Errors:
         iter_count = 0
         while True:
             new_U_j = next_layer(rlw_model, layer_state.U, new_U, i, cfg)
-            max_diff = np.max(np.abs(new_U_j - new_U)) # new_U - U^{n+1, k}, new_U_j - U^{n+1, k+1}
+            max_diff = np.max(np.abs(new_U_j - new_U))  # new_U - U^{n+1, k}, new_U_j - U^{n+1, k+1}
             if max_diff < EPS:
                 break
             new_U = new_U_j
             iter_count += 1
             if iter_count > 100:
-              logging.info("bad convergence at layer %d, max_diff=%.2e", i + 1, max_diff)
-              break
+                logging.info("bad convergence at layer %d, max_diff=%.2e", i + 1, max_diff)
+                break
         cur_errors = get_errors_1d(rlw_model, new_U, i + 1, cfg)
         layer_state = LayerState(
             layer=i + 1,
