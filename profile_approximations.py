@@ -88,8 +88,9 @@ def profile_run(
 
     profile = cProfile.Profile()
     started_at = time.perf_counter()
-    result = profile.runcall(compute_function, args)
+    layer_state = profile.runcall(compute_function, args)
     elapsed = time.perf_counter() - started_at
+    result = layer_state.errors
 
     run_dir = PROFILES_DIR / run_name
     run_dir.mkdir(parents=True, exist_ok=True)

@@ -10,7 +10,7 @@ from numpy.typing import NDArray
 
 from models import RLWModel
 
-from .utils import Errors, get_init_U
+from .utils import Errors, compute_W, get_init_U
 
 IMPORTANT_ARG_KEYS = (
     "X_L",
@@ -31,6 +31,8 @@ class LayerState:
     layer: int
     U: NDArray[np.float64]
     errors: Errors
+    energy_history: list[float] | None = None
+    newton_iters: list[int] | None = None
 
 
 def get_data_dir() -> Path:
@@ -117,13 +119,17 @@ def should_save_layer(layer: int, args: dict[str, Any]) -> bool:
 
 def save_checkpoint(name: str, layer_state: LayerState) -> None:
     checkpoint_path = get_checkpoints_dir(name) / f"layer_{layer_state.layer:06d}.npz"
-    np.savez(
-        checkpoint_path,
+    save_kwargs: dict[str, Any] = dict(
         layer=layer_state.layer,
         U=layer_state.U,
         l_2=layer_state.errors.l_2,
         l_inf=layer_state.errors.l_inf,
     )
+    if layer_state.energy_history is not None:
+        save_kwargs["energy_history"] = np.array(layer_state.energy_history, dtype=np.float64)
+    if layer_state.newton_iters is not None:
+        save_kwargs["newton_iters"] = np.array(layer_state.newton_iters, dtype=np.int32)
+    np.savez(checkpoint_path, **save_kwargs)
 
 
 def save_checkpoint_if_needed(args: dict[str, Any], layer_state: LayerState) -> None:
@@ -133,6 +139,8 @@ def save_checkpoint_if_needed(args: dict[str, Any], layer_state: LayerState) -> 
 
 def load_layer_state(checkpoint_path: Path) -> LayerState:
     with np.load(checkpoint_path) as data:
+        energy_history = data["energy_history"].tolist() if "energy_history" in data else None
+        newton_iters = data["newton_iters"].tolist() if "newton_iters" in data else None
         return LayerState(
             layer=int(data["layer"]),
             U=np.array(data["U"], dtype=np.float64),
@@ -140,6 +148,8 @@ def load_layer_state(checkpoint_path: Path) -> LayerState:
                 l_2=float(data["l_2"]),
                 l_inf=float(data["l_inf"]),
             ),
+            energy_history=energy_history,
+            newton_iters=newton_iters,
         )
 
 
@@ -152,16 +162,18 @@ def load_latest_checkpoint(name: str) -> LayerState | None:
     return load_layer_state(checkpoint_path)
 
 
-def get_initial_layer_state(rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerState:
+def get_initial_layer_state(args, rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerState:
+    U = get_init_U(rlw_model, cfg)
     return LayerState(
         layer=0,
-        U=get_init_U(rlw_model, cfg),
+        U=U,
         errors=Errors(),
+        energy_history=[compute_W(args, U, cfg["H"])],
     )
 
 
-def load_latest_checkpoint_or_initial(rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerState:
+def load_latest_checkpoint_or_initial(args, rlw_model: RLWModel, cfg: dict[str, Any]) -> LayerState:
     layer_state = load_latest_checkpoint(cfg["NAME"])
     if cfg["WARM_RESTART"] and layer_state is not None:
         return layer_state
-    return get_initial_layer_state(rlw_model, cfg)
+    return get_initial_layer_state(args, rlw_model, cfg)

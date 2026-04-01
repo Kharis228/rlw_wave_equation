@@ -22,6 +22,27 @@ from .storage import (
 from .utils import get_rlw_model_from_args
 
 
+_PARAM_DEFAULTS = {"K_1": 1.0, "K_2": 1.0, "K_4": 1.0, "NU": 1.0}
+_PARAM_LABELS = {"K_1": "k₁", "K_2": "k₂", "K_4": "k₄", "NU": "ν"}
+
+
+def _build_title(meta_data: dict[str, Any], prefix: str = "") -> str:
+    tau = meta_data["TAU"]
+    h = meta_data["H"]
+    parts = []
+    if prefix:
+        parts.append(prefix)
+    parts.append(f"τ={tau:.4g}, h={h:.4g}")
+    changed = []
+    for key, default in _PARAM_DEFAULTS.items():
+        val = meta_data.get(key)
+        if val is not None and val != default:
+            changed.append(f"{_PARAM_LABELS[key]}={val:g}")
+    if changed:
+        parts.append(", ".join(changed))
+    return "  ".join(parts)
+
+
 def _get_checkpoint_paths(name: str) -> list[Path]:
     checkpoint_paths = sorted(get_checkpoints_dir(name).glob("layer_*.npz"))
     if not checkpoint_paths:
@@ -52,6 +73,66 @@ def plot_saved_layers_by_name(name: str, save_path: str | Path | None = None, sh
     else:
         save_path = Path(save_path)
 
+    tau = meta_data["TAU"]
+    layers: list[tuple[float, NDArray[np.float64], NDArray[np.float64]]] = []
+    for cp in checkpoint_paths:
+        ls = load_layer_state(cp)
+        x = _build_x(meta_data, ls.U.shape[0])
+        t = ls.layer * tau
+        layers.append((t, x, ls.U))
+
+    amp_threshold = 0.1 * max(np.max(np.abs(u)) for _, _, u in layers)
+    big = [(t, x, u) for t, x, u in layers if np.max(np.abs(u)) >= amp_threshold]
+    small = [(t, x, u) for t, x, u in layers if np.max(np.abs(u)) < amp_threshold]
+
+    if not small:
+        fig, ax = plt.subplots(figsize=(12, 7))
+        cmap = plt.get_cmap("viridis")
+        denom = max(len(layers) - 1, 1)
+        for i, (t, x, u) in enumerate(layers):
+            ax.plot(x, u, color=cmap(i / denom), linewidth=1.8, label=f"t={t:.1f}")
+        ax.set_title(_build_title(meta_data))
+        ax.set_xlabel("x")
+        ax.set_ylabel("u")
+        ax.grid(True, alpha=0.25)
+        ax.legend(fontsize=9)
+    else:
+        fig, (ax_top, ax_bot) = plt.subplots(2, 1, figsize=(12, 9), height_ratios=[3, 2])
+        cmap = plt.get_cmap("tab10")
+
+        for i, (t, x, u) in enumerate(big):
+            ax_top.plot(x, u, color=cmap(i), linewidth=1.8, label=f"t={t:.1f}")
+        ax_top.set_ylabel("u")
+        ax_top.set_title(_build_title(meta_data, "Подход солитона к границе"))
+        ax_top.grid(True, alpha=0.25)
+        ax_top.legend(fontsize=9)
+
+        offset = len(big)
+        for i, (t, x, u) in enumerate(small):
+            ax_bot.plot(x, u, color=cmap(offset + i), linewidth=1.8, label=f"t={t:.1f}")
+        ax_bot.set_xlabel("x")
+        ax_bot.set_ylabel("u")
+        ax_bot.set_title("После взаимодействия с границей (увеличено)")
+        ax_bot.grid(True, alpha=0.25)
+        ax_bot.legend(fontsize=9)
+
+    fig.tight_layout()
+    fig.savefig(save_path, dpi=200, bbox_inches="tight")
+
+    if show:
+        plt.show()
+    plt.close(fig)
+    return save_path
+
+
+def plot_error_by_name(name: str, save_path: str | Path | None = None, show: bool = False) -> Path:
+    meta_data = load_meta_data(name)
+    checkpoint_paths = _get_checkpoint_paths(name)
+    if save_path is None:
+        save_path = get_run_dir(name) / "error_layers.png"
+    else:
+        save_path = Path(save_path)
+
     fig, ax = plt.subplots(figsize=(12, 7))
     color_map = plt.get_cmap("viridis")
     denominator = max(len(checkpoint_paths) - 1, 1)
@@ -59,30 +140,23 @@ def plot_saved_layers_by_name(name: str, save_path: str | Path | None = None, sh
     for index, checkpoint_path in enumerate(checkpoint_paths):
         layer_state = load_layer_state(checkpoint_path)
         x, exact = _build_exact(meta_data, layer_state)
+        error = layer_state.U - exact
         color = color_map(index / denominator)
+        t = layer_state.layer * meta_data["TAU"]
 
         ax.plot(
             x,
-            layer_state.U,
+            error,
             color=color,
             linewidth=1.8,
-            label=f"U layer={layer_state.layer}",
-        )
-        ax.plot(
-            x,
-            exact,
-            color=color,
-            linestyle="--",
-            linewidth=1.2,
-            alpha=0.9,
-            label=f"f layer={layer_state.layer}",
+            label=f"U−f t={t:.2f}",
         )
 
-    ax.set_title(f"Saved layers for {name}")
+    ax.set_title(_build_title(meta_data, "U − f"))
     ax.set_xlabel("x")
-    ax.set_ylabel("value")
+    ax.set_ylabel("U − f")
     ax.grid(True, alpha=0.25)
-    ax.legend(ncol=2, fontsize=8)
+    ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(save_path, dpi=200, bbox_inches="tight")
 
@@ -153,7 +227,7 @@ def animate_run(
         t = layer * tau
         line_u.set_data(x_grid, u)
         line_exact.set_data(x_grid, exact)
-        title.set_text(f"{name}  |  layer {layer}  |  t = {t:.4f}")
+        title.set_text(f"{_build_title(meta_data)}  |  t = {t:.4f}")
         info_text.set_text(f"L2  = {l2:.3e}\nLinf = {linf:.3e}")
         return line_u, line_exact, title, info_text
 

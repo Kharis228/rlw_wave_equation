@@ -57,6 +57,17 @@ def get_init_U(rlw_model: RLWModel, cfg: dict[str, Any]) -> NDArray[np.float64]:
     return U
 
 
+def compute_W(args: dict[str, Any], U: NDArray[np.float64], h: float) -> float:
+    """Discrete energy W^n = ||U||^2 + ||U_x||^2 + ||U_{x bar_x}||^2."""
+    inner = U[1:-1]
+    norm_U_sq = h * np.sum(inner**2)
+    U_x = (U[1:] - U[:-1]) / h
+    norm_Ux_sq = args["K_2"] * h * np.sum(U_x**2)
+    U_xbx = (U[2:] - 2 * U[1:-1] + U[:-2]) / h**2
+    norm_Uxbx_sq = args["K_4"] * h * np.sum(U_xbx**2)
+    return float(norm_U_sq + norm_Ux_sq + norm_Uxbx_sq)
+
+
 def get_errors_1d(rlw_model: RLWModel, U: NDArray[np.float64], t_i: int, cfg: dict[str, Any]) -> Errors:
     e = np.abs(U - np.array([rlw_model.f(t_i * cfg["TAU"], cfg["X_L"] + j * cfg["H"]) for j in range(cfg["J"] + 1)]))
     return Errors(
